@@ -132,6 +132,9 @@ func (bundle *Bundle) prefaultHandleTar(ctx context.Context, path string, info o
 	if excluded && !isDir {
 		return nil
 	}
+	if !excluded && !info.Mode().IsRegular() {
+		return nil
+	}
 
 	fileInfoHeader, err := tar.FileInfoHeader(info, fileName)
 	if err != nil {
